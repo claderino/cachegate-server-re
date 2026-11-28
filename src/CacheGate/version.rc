@@ -1,0 +1,34 @@
+#include <windows.h>
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,0,210,400
+ PRODUCTVERSION 0,0,210,400
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS VS_FF_DEBUG
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "NCSoft"
+            VALUE "FileDescription", "Blade & Soul CacheGate"
+            VALUE "FileVersion", "0, 0, 210, 400"
+            VALUE "InternalName", "CacheGate"
+            VALUE "LegalCopyright", "Copyright (C) 2007-2009, Team Bloodlust, NCSoft Corporation. All Rights Reserved."
+            VALUE "OriginalFilename", "CacheGate.exe"
+            VALUE "ProductName", "Blade & Soul CacheGate"
+            VALUE "ProductVersion", "0, 0, 210, 400"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

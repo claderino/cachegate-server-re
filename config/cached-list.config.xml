@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<cached-list>
+    <!-- <cached wid='[world-id]' ip-address='[internal-IP]' internal-port='[internal-port]' economy-port='[economy-port]'/> -->
+	<cached wid='0' ip-address='127.0.0.1' internal-port='0' economy-port='0' />
+</cached-list>

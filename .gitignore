@@ -1,0 +1,36 @@
+# Build intermediates
+build/
+**/*.obj
+**/*.pdb
+**/*.exp
+**/*.lib
+**/*.ilk
+**/*.res
+analysis/ghidra_proj/
+analysis/objs/
+
+# Large reproducible analysis artifacts (regenerate with dump_process.py / run_ghidra.ps1)
+analysis/mem/*.raw
+analysis/mem/*.exe
+analysis/orig_test/*.exe
+analysis/orig_test/*.dll
+analysis/orig_run/
+analysis/our_run/
+*.dmp
+
+# Runtime / test output
+run/log/
+analysis/*.log
+analysis/*.out
+analysis/*.err
+analysis/diff_*.log
+analysis/diff_*.txt
+analysis/diff_*.json
+analysis/*_version.txt
+analysis/*_stdout*.log
+analysis/*_stderr*.log
+analysis/probe_*.json
+analysis/e2e_*.json
+__pycache__/
+*.pyc
+*.tmp

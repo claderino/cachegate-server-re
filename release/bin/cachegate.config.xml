@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config module='cacheGate'>
+	<!-- ==== path ==== -->
+	<!-- [REQ] full root path -->
+	<option name='root-path' value='D:\Service\CacheGate\'/> 
+	<!-- [REQ] full log path -->
+	<option name='log-path' value='D:\log\CacheGate\'/> 
+	<!-- [REQ] full config path -->
+	<option name='config-path' value='D:\Service\CacheGate\config'/> 
+	<!-- ==== system configuration ==== -->
+	<!-- [OPT] 0 is system recommend -->
+	<option name='worker-thread' value='0'/>
+	<!-- [OPT] 0: no dump, 1: minimal dump(default), 2: full dump -->
+	<option name='dump-type' value='2'/>
+	<!-- [REQ] max session count for connect to cached. 0 is system default. -->
+	<option name='max-cached-session-count' value='1000'/>
+	<!-- [REQ] max session count for public port. 0 is system default. -->
+	<option name='max-public-session-count' value='100'/>
+	<!-- ==== network configuration ==== -->
+	<!-- [OPT] daemon public access port -->
+	<option name='public-port' value='20800'/>
+	<!-- ==== economy service configuration ==== -->
+	<!-- [OPT] cachegate wid -->
+	<option name='wid' value='10060'/>
+</config>
