@@ -33,6 +33,7 @@ The full command output is saved in `analysis/diff_run.txt`; the normalized logs
 | duplicate wid | HelloFail `06 00 03 00 07 00` (both) | `diff_edge_*.json` `duplicate_wid` |
 | startup + relay + teardown logs | 0 differences after normalization | `diff_norm_*.txt` |
 | release exe | identical to build output (same SHA-256) | `Get-FileHash` on both |
+| release folder smoke test | release exe listens on 20830, connects to fake cached 20232, sends hello `0a 00 01 00 04 00 0a 00 79 1e` and replies `04 00 02 00` to a client hello | `analysis/release_smoke/` (stdout/fake logs) |
 
 ## Normalization
 
