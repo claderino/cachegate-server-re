@@ -16,6 +16,7 @@ analysis/orig_test/*.exe
 analysis/orig_test/*.dll
 analysis/orig_run/
 analysis/our_run/
+analysis/release_smoke/
 *.dmp
 
 # Runtime / test output
