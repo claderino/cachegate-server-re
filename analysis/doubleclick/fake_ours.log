@@ -1,0 +1,5 @@
+01:22:02 listening on 20222
+01:22:04 accept from 127.0.0.1:64970
+01:22:04 recv 10 bytes: 0a 00 01 00 04 00 0a 00 79 1e
+01:22:04 send 10 bytes: 0a 00 02 00 04 00 0a 00 79 1e
+01:24:03 recv error ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)

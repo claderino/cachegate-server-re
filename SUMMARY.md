@@ -81,9 +81,14 @@ See `analysis/verification.md`. Highlights:
   the local socket port; pointer/session-id values always differ between runs.
 - Log record ordering of the cached-channel `connect` line can differ because the
   handshake completion is asynchronous in both binaries.
-- The original dynamically loads `bsConsole_sv64.dll`/`XmlReader_sv64.dll`; the
-  reconstruction parses XML directly and writes to the console itself, but ships the same
-  DLLs in `release/` for layout parity.
+- The original dynamically loads `bsConsole_sv64.dll`/`XmlReader_sv64.dll`. The
+  reconstruction parses XML directly. In window (double-click) mode its console is drawn
+  natively to reproduce the original's 1024x480 layout, because the original DLL's
+  `EnqueueLogRecord` ABI is incompatible with this framework's `LogBuffer` (it crashes on
+  the first debug record) and the sibling's rebuilt DLL has a visibly different control
+  strip. The same DLLs are still shipped in `release/` for layout parity.
+- The original's window caption is nondeterministic (`BnS Console` or
+  `Blade&Soul OuterWorld CacheGate 0.0.210.400` across runs); ours uses `BnS Console`.
 
 ## Safety
 

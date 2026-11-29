@@ -150,6 +150,11 @@ bool App::InitNetwork() {
         CachedChannel* channel = new CachedChannel(e.wid);
         channel->Bind(s);
         e.channel = channel;
+        // The original logs the channel connect before the ConnectEx records.
+        LogWrite(1, L"CacheDChannel.cpp", 64,
+                 L"Session(%I64X), Cached channel connected",
+                 L"cg", L"CacheDChannel::OnConnect", s->id);
+        e.connectedLogged = true;
         if (!s->ConnectTo(e.ip.c_str(), (u16)e.economyPort, true, NULL, e.wid, 0))
             continue;
         LogWrite(1, L"CacheD.cpp", 169, L"[cached list], connect, wid:%d, ipAddress:%s",
@@ -366,9 +371,13 @@ bool CachedMgr::OnConnect(Session* session) {
     for (size_t i = 0; i < app_->cachedList().size(); ++i) {
         const CachedEntry& e = app_->cachedList()[i];
         if (e.channel && e.channel->session == session) {
-            LogWrite(1, L"CacheDChannel.cpp", 64,
-                     L"Session(%I64X), Cached channel connected",
-                     L"cg", L"CacheDChannel::OnConnect", session->id);
+            if (const_cast<CachedEntry&>(e).connectedLogged) {
+                const_cast<CachedEntry&>(e).connectedLogged = false; // initial connect already logged
+            } else {
+                LogWrite(1, L"CacheDChannel.cpp", 66,
+                         L"Session(%I64X), Cached channel reconnected",
+                         L"cg", L"CacheDChannel::OnConnect", session->id);
+            }
             Session::SendFmt(session, "hhhh", 1, kPacketCacheGateVersion,
                              kEconomyPacketVersion, e.wid);
             LogWrite(1, L"CacheDChannel.cpp", 80,

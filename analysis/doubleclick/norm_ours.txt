@@ -1,0 +1,24 @@
+Daemon.cpp,483,(debug),[cacheGate], Starting, daemon: Blade&Soul OuterWorld CacheGate, version: 0.0.210.400, desc: Blade&Soul OuterWorld CacheGate
+Daemon.cpp,484,(debug),[cacheGate], Network Configuration, daemon: Blade&Soul OuterWorld CacheGate, hostname: WIN-TCL813L8OKK, public: 0.0.0.0, internal: 172.17.86.194
+DaemonConfig.cpp,132,(debug),[cachegate config], ==== path ====
+DaemonConfig.cpp,156,(debug),[cachegate config], root-path : C:\serverside_re\cachegate\analysis\RUN\
+DaemonConfig.cpp,156,(debug),[cachegate config], log-path : C:\serverside_re\cachegate\analysis\RUN\log\
+DaemonConfig.cpp,156,(debug),[cachegate config], config-path : C:\serverside_re\cachegate\analysis\RUN\config\
+DaemonConfig.cpp,132,(debug),[cachegate config], ==== system configuration ====
+DaemonConfig.cpp,141,(debug),[cachegate config], worker-thread : 1
+DaemonConfig.cpp,141,(debug),[cachegate config], dump-type : 0
+DaemonConfig.cpp,141,(debug),[cachegate config], max-cached-session-count : 1000
+DaemonConfig.cpp,141,(debug),[cachegate config], max-public-session-count : 100
+DaemonConfig.cpp,132,(debug),[cachegate config], ==== network configuration ====
+DaemonConfig.cpp,141,(debug),[cachegate config], public-port : PORT
+DaemonConfig.cpp,132,(debug),[cachegate config], ==== economy service configuration ====
+DaemonConfig.cpp,141,(debug),[cachegate config], wid : 10060
+Port.cpp,648,(debug),[session], created, port-id:2, session-id:N, session:PTR
+CacheDChannel.cpp,64,(debug),Session(200000001), Cached channel connected
+Connection.cpp,151,(debug),[session], test, reconnect, this:PTR, addr:(HOST:PORT)
+Session.cpp,431,(debug),[session], connect to, port id: N, id:200000001, this:PTR, ip:HOST, port:PORT
+CacheDChannel.cpp,80,(debug),[cg], cached connect, hello send, wid:7801, ip:127.0.0.1
+CacheD.cpp,169,(debug),[cached list], connect, wid:7801, ipAddress:127.0.0.1
+CacheGate.cpp,174,(debug),[cg], network initialize ok.
+Daemon.cpp,530,(debug),[cacheGate], start, daemon: Blade&Soul OuterWorld CacheGate, version: 0.0.210.400, loading time: N
+CacheGateSessionHandler.cpp,83,(debug),[cg], hello ok, cached wid:7801, ipAddress:127.0.0.1

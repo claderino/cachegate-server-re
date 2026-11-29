@@ -34,6 +34,8 @@ The full command output is saved in `analysis/diff_run.txt`; the normalized logs
 | startup + relay + teardown logs | 0 differences after normalization | `diff_norm_*.txt` |
 | release exe | identical to build output (same SHA-256) | `Get-FileHash` on both |
 | release folder smoke test | release exe listens on 20830, connects to fake cached 20232, sends hello `0a 00 01 00 04 00 0a 00 79 1e` and replies `04 00 02 00` to a client hello | `analysis/release_smoke/` (stdout/fake logs) |
+| double-click (no args, window console), 2 minutes | 24 log records each; same records, one ordering hunk from async handshake timing | `analysis/doubleclick_final2.txt`, `analysis/doubleclick/log_diff.txt` |
+| double-click window | same 1024x480 outer size, same title in runs where the original uses its DLL default, same control rows, log pane and status text; small font/spacing differences remain | `analysis/doubleclick/orig_120s.png` vs `ours_120s.png` |
 
 ## Normalization
 
@@ -50,6 +52,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\serverside_re\cachegate\t
 It kills only its own test processes, starts two fake cached peers (20212 / 20222),
 starts the original copy on 20810 and the reconstruction on 20820, runs the client
 scenarios, compares replies and logs, and stops the test processes again.
+
+## Double-click / window-console notes
+
+`python tests/doubleclick_compare.py 120` launches both executables with **no arguments**
+and `CREATE_NEW_CONSOLE` (the Explorer double-click equivalent), with private configs in
+each exe directory and identical fake cached peers. It captures both windows at 5 s and
+120 s with `PrintWindow`, then compares normalized logs.
+
+The original's caption is nondeterministic: across runs it is either the bsConsole
+default `BnS Console` or `Blade&Soul OuterWorld CacheGate 0.0.210.400`; our window uses
+`BnS Console`. The log pane, counters row, checkbox/filter row, command buttons and status
+bar are laid out to match the captured original, but because the original DLL's
+`EnqueueLogRecord` ABI is incompatible with this framework's `LogBuffer` (it crashes on
+the first record), our window is drawn natively. Text font metrics and a few control
+offsets differ by a few pixels — visually close, not pixel-identical.
 
 ## Known deviations / limitations
 

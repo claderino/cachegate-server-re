@@ -79,9 +79,10 @@ bool CacheGateDaemon::initialize() {
 bool CacheGateDaemon::initNetwork() { return app_ && app_->InitNetwork(); }
 
 bool CacheGateDaemon::onStart() {
-    wchar_t title[256];
-    swprintf_s(title, 256, L"%s %s", GetDescription(), Version());
-    if (GetConsole()) GetConsole()->SetTitle(title);
+    // The original keeps the bsConsole caption "BnS Console" (confirmed by enumerating
+    // the live window after a no-argument double-click), so restore it after the
+    // framework's generic "tag name" title in Daemon::run.
+    if (GetConsole()) GetConsole()->SetTitle(L"BnS Console");
     return true;
 }
 

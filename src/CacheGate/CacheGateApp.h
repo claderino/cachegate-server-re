@@ -21,7 +21,9 @@ struct CachedEntry {
     int economyPort;
     blood::Channel* channel;   // bound to the outgoing session once connected
     bool helloOk;
-    CachedEntry() : wid(0), internalPort(0), economyPort(0), channel(NULL), helloOk(false) {}
+    bool connectedLogged;      // first OnConnect log already emitted by InitNetwork
+    CachedEntry() : wid(0), internalPort(0), economyPort(0), channel(NULL), helloOk(false),
+                    connectedLogged(false) {}
 };
 
 class CachedChannel : public blood::Channel {

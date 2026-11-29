@@ -1,0 +1,17 @@
+--- original
++++ reconstruction
+@@ -14,11 +14,11 @@
+ DaemonConfig.cpp,132,(debug),[cachegate config], ==== economy service configuration ====
+ DaemonConfig.cpp,141,(debug),[cachegate config], wid : 10060
+ Port.cpp,648,(debug),[session], created, port-id:2, session-id:N, session:PTR
++CacheDChannel.cpp,64,(debug),Session(200000001), Cached channel connected
+ Connection.cpp,151,(debug),[session], test, reconnect, this:PTR, addr:(HOST:PORT)
+ Session.cpp,431,(debug),[session], connect to, port id: N, id:200000001, this:PTR, ip:HOST, port:PORT
++CacheDChannel.cpp,80,(debug),[cg], cached connect, hello send, wid:7801, ip:127.0.0.1
+ CacheD.cpp,169,(debug),[cached list], connect, wid:7801, ipAddress:127.0.0.1
+-CacheDChannel.cpp,64,(debug),Session(200000001), Cached channel connected
+-CacheDChannel.cpp,80,(debug),[cg], cached connect, hello send, wid:7801, ip:127.0.0.1
+ CacheGate.cpp,174,(debug),[cg], network initialize ok.
++Daemon.cpp,530,(debug),[cacheGate], start, daemon: Blade&Soul OuterWorld CacheGate, version: 0.0.210.400, loading time: N
+ CacheGateSessionHandler.cpp,83,(debug),[cg], hello ok, cached wid:7801, ipAddress:127.0.0.1
+-Daemon.cpp,530,(debug),[cacheGate], start, daemon: Blade&Soul OuterWorld CacheGate, version: 0.0.210.400, loading time: N
